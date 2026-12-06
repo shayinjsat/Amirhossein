@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e0d08" />
+  <title>پرسشنامه‌ی پاییزی برای تو 🍁</title>
+  
+  <!-- فونت فارسی وزیرمتن از Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       ۱. متغیرها و پالت رنگی پاییزی لوکس
+       ========================================================================== */
+    :root {
+      --bg-deep: #140805;
+      --bg-warm: #2c1109;
+      --bg-crimson: #431312;
+      
+      --amber-glow: #f59e0b;
+      --burnt-orange: #ea580c;
+      --deep-crimson: #9f1239;
+      --soft-gold: #fcd34d;
+      --cream-text: #fef3c7;
+      --muted-text: #e7c6a5;
+      
+      --glass-bg: rgba(38, 15, 10, 0.62);
+      --glass-border: rgba(251, 191, 36, 0.22);
+      --glass-highlight: rgba(254, 243, 199, 0.08);
+      
+      --option-bg: rgba(255, 255, 255, 0.04);
+      --option-hover: rgba(245, 158, 11, 0.12);
+      --option-selected-bg: linear-gradient(135deg, rgba(234, 88, 12, 0.35), rgba(159, 18, 57, 0.35));
+      --option-selected-border: #fbbf24;
+      
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --icon-glow: drop-shadow(0 0 8px rgba(251, 191, 36, 0.55)) drop-shadow(0 0 14px rgba(234, 88, 12, 0.35));
+      --radius-xl: 26px;
+      --radius-md: 16px;
+      --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* استایل آیکون‌های Outline پاییزی با هاله نوری */
+    .autumn-icon {
+      width: 22px;
+      height: 22px;
+      stroke: #fbbf24;
+      stroke-width: 1.75;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+      filter: var(--icon-glow);
+      transition: transform 0.25s var(--transition-smooth), stroke 0.25s ease;
+    }
+
+    .option-item.selected .autumn-icon {
+      stroke: #fef3c7;
+      transform: scale(1.12);
+    }
+
+    .autumn-icon-lg {
+      width: 38px;
+      height: 38px;
+      stroke: #fcd34d;
+      stroke-width: 1.6;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.7));
+    }
+
+    .btn-icon {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       ۲. تنظیمات پایه و ریسپانسیو موبایل (100dvh)
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+      color: var(--cream-text);
+      background: radial-gradient(circle at 15% 15%, #3d160c 0%, transparent 45%),
+                  radial-gradient(circle at 85% 80%, #4c1118 0%, transparent 50%),
+                  linear-gradient(160deg, var(--bg-deep) 0%, var(--bg-warm) 50%, #1a0906 100%);
+      user-select: none;
+    }
+
+    /* درخشش گرم محیطی در پس‌زمینه */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(75px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: pulseOrb 9s ease-in-out infinite alternate;
+    }
+    .orb-1 {
+      width: 260px;
+      height: 260px;
+      background: var(--burnt-orange);
+      top: -60px;
+      right: -60px;
+    }
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: var(--deep-crimson);
+      bottom: -80px;
+      left: -70px;
+      animation-delay: -4s;
+    }
+
+    @keyframes pulseOrb {
+      0% { transform: scale(1) translate(0, 0); opacity: 0.35; }
+      100% { transform: scale(1.18) translate(-15px, 15px); opacity: 0.55; }
+    }
+
+    /* بوم انیمیشن برگ‌های پاییزی و ذرات طلایی */
+    #autumn-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       ۳. کانتینر اصلی اپلیکیشن (Mobile-First)
+       ========================================================================== */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      margin: 0 auto;
+      padding: 16px 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* کارت شیشه‌ای اصلی */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(145deg, rgba(252, 211, 77, 0.35), transparent 40%, rgba(234, 88, 12, 0.25));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* مدیریت نمایش صفحات (Screens) */
+    .screen {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      opacity: 0;
+      transform: translateY(14px) scale(0.98);
+      transition: opacity 0.45s var(--transition-smooth), transform 0.45s var(--transition-smooth);
+    }
+
+    .screen.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ==========================================================================
+       ۴. صفحه خوش‌آمدگویی (Intro Screen)
+       ========================================================================== */
+    .intro-card {
+      margin: auto 0;
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .maple-badge {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(159, 18, 57, 0.28));
+      border: 1px solid rgba(252, 211, 77, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(234, 88, 12, 0.3), inset 0 0 18px rgba(251, 191, 36, 0.2);
+      animation: floatLeaf 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatLeaf {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-7px) rotate(5deg); }
+    }
+
+    .intro-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.45;
+      background: linear-gradient(135deg, #fef3c7 10%, #fbbf24 55%, #fb923c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .intro-subtitle {
+      font-size: 1rem;
+      line-height: 1.85;
+      color: var(--muted-text);
+      font-weight: 400;
+    }
+
+    .intro-note {
+      font-size: 0.84rem;
+      color: rgba(252, 211, 77, 0.92);
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px dashed rgba(251, 191, 36, 0.35);
+      padding: 8px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* دکمه اصلی طلایی-پاییزی */
+    .btn-primary {
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1c0a04;
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 45%, #ea580c 100%);
+      box-shadow: 0 10px 25px rgba(234, 88, 12, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s var(--transition-smooth), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.96);
+      filter: brightness(0.95);
+    }
+
+    .btn-secondary {
+      padding: 14px 18px;
+      border-radius: 18px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--cream-text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s var(--transition-smooth);
+    }
+
+    .btn-secondary:active {
+      transform: scale(0.96);
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       ۵. نوار پیشرفت پاییزی (Progress Bar)
+       ========================================================================== */
+    .quiz-header {
+      flex-shrink: 0;
+      padding: 4px 4px 14px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+      color: var(--muted-text);
+    }
+
+    .step-badge {
+      background: rgba(245, 158, 11, 0.16);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      color: var(--soft-gold);
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .multi-hint {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: visible;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 10%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #9f1239, #ea580c, #fbbf24);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.6);
+      transition: width 0.5s var(--transition-smooth);
+      position: relative;
+    }
+
+    /* برگ کوچکی که روی نوار پیشرفت حرکت می‌کند */
+    .progress-leaf {
+      position: absolute;
+      left: -11px;
+      top: 50%;
+      transform: translateY(-52%);
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.8));
+      transition: transform 0.4s ease;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       ۶. کارت سوال و گزینه‌های چندانتخابی
+       ========================================================================== */
+    .question-card {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 18px 16px;
+    }
+
+    .question-content-wrapper {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .question-content-wrapper.switching {
+      opacity: 0;
+      transform: translateX(-12px);
+    }
+
+    .question-title {
+      font-size: 1.16rem;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #fffbeb;
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    /* لیست اسکرول‌شونده گزینه‌ها درون کارت */
+    .options-list {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-left: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(251, 191, 36, 0.3) transparent;
+    }
+
+    .options-list::-webkit-scrollbar {
+      width: 4px;
+    }
+    .options-list::-webkit-scrollbar-thumb {
+      background: rgba(251, 191, 36, 0.3);
+      border-radius: 10px;
+    }
+
+    .option-item {
+      width: 100%;
+      text-align: right;
+      background: var(--option-bg);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      color: var(--cream-text);
+      font-family: inherit;
+      font-size: 0.91rem;
+      line-height: 1.55;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.22s var(--transition-smooth);
+      position: relative;
+    }
+
+    .option-item:active {
+      transform: scale(0.985);
+    }
+
+    .option-item.selected {
+      background: var(--option-selected-bg);
+      border-color: var(--option-selected-border);
+      box-shadow: 0 6px 18px rgba(234, 88, 12, 0.22);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .option-text {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    /* دایره تیک در سمت چپ گزینه */
+    .option-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(254, 243, 199, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.22s var(--transition-smooth);
+      font-size: 0.75rem;
+      color: transparent;
+    }
+
+    .option-item.selected .option-check {
+      background: linear-gradient(135deg, #fcd34d, #f59e0b);
+      border-color: #fcd34d;
+      color: #2c1109;
+      font-weight: 800;
+      transform: scale(1.08);
+    }
+
+    /* فیلد بازشونده هوشمند برای گزینه «سایر» */
+    .custom-input-wrapper {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-top: 0;
+      transition: max-height 0.35s var(--transition-smooth),
+                  opacity 0.3s ease,
+                  margin-top 0.35s var(--transition-smooth);
+    }
+
+    .custom-input-wrapper.open {
+      max-height: 110px;
+      opacity: 1;
+      margin-top: 6px;
+    }
+
+    .custom-input {
+      width: 100%;
+      background: rgba(18, 7, 4, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fffbeb;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      user-select: text;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .custom-input::placeholder {
+      color: rgba(231, 198, 165, 0.55);
+    }
+
+    .custom-input:focus {
+      border-color: #fcd34d;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+    }
+
+    /* پیام راهنمای ملایم در صورت عدم انتخاب گزینه */
+    .validation-toast {
+      font-size: 0.8rem;
+      color: #fca5a5;
+      text-align: center;
+      min-height: 20px;
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.25s ease;
+    }
+
+    .validation-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* دکمه‌های ارگونومیک پایین کارت برای شست دست */
+    .nav-footer {
+      flex-shrink: 0;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* ==========================================================================
+       ۷. صفحه پایانی و اشتراک‌گذاری (Summary & Share Screen)
+       ========================================================================== */
+    .summary-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 18px 18px;
+    }
+
+    .summary-header {
+      text-align: center;
+      flex-shrink: 0;
+      margin-bottom: 14px;
+    }
+
+    .summary-hearts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+      animation: heartbeat 1.8s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .summary-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #fef3c7, #fbbf24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .summary-subtitle {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+      line-height: 1.65;
+    }
+
+    /* وضعیت ارسال خودکار در صفحه پایان */
+    .auto-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-top: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fcd34d;
+    }
+
+    .auto-sync-badge.sent {
+      background: rgba(22, 163, 74, 0.18);
+      border-color: rgba(74, 222, 128, 0.45);
+      color: #bbf7d0;
+    }
+
+    .spin-icon {
+      animation: spin 1.2s linear infinite;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+
+    /* باکس خلاصه پاسخ‌ها */
+    .answers-review {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      background: rgba(15, 6, 3, 0.48);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(251, 191, 36, 0.3) transparent;
+    }
+
+    .review-item {
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      padding-bottom: 10px;
+    }
+    .review-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .review-q {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--soft-gold);
+      margin-bottom: 5px;
+    }
+
+    .review-a {
+      font-size: 0.83rem;
+      color: #fffbeb;
+      line-height: 1.6;
+      padding-right: 8px;
+    }
+
+    /* دکمه‌های پایین صفحه پایان (بدون نیاز به کپی یا ارسال دستی) */
+    .share-actions {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-restart {
+      background: transparent;
+      border: none;
+      color: var(--muted-text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      opacity: 0.85;
+    }
+
+    /* ==========================================================================
+       ۸. پنل ادمین مخفی برای مشاهده و دریافت پاسخ‌ها
+       ========================================================================== */
+    .admin-modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 4, 2, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .admin-modal-overlay.open {
+      display: flex;
+    }
+
+    .admin-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 88dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .admin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+      padding-bottom: 10px;
+    }
+
+    .admin-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--soft-gold);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--cream-text);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .admin-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .admin-tab-btn {
+      padding: 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted-text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .admin-tab-btn.active {
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.35), rgba(159, 18, 57, 0.35));
+      border-color: #fbbf24;
+      color: #fffbeb;
+    }
+
+    .admin-body {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.84rem;
+      line-height: 1.65;
+    }
+
+    .admin-guide-box {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--cream-text);
+    }
+
+    .admin-code {
+      display: block;
+      background: rgba(0, 0, 0, 0.45);
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-family: monospace;
+      font-size: 0.78rem;
+      color: #fcd34d;
+      margin-top: 6px;
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+    }
+
+    /* نوتیفیکیشن شناور */
+    .copy-toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: linear-gradient(135deg, #fcd34d, #f59e0b);
+      color: #1c0a04;
+      font-weight: 800;
+      font-size: 0.9rem;
+      padding: 10px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+      z-index: 150;
+      opacity: 0;
+      transition: all 0.4s var(--transition-smooth);
+      pointer-events: none;
+    }
+
+    .copy-toast.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- درخشش‌های گرم پس‌زمینه -->
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <!-- بوم انیمیشن برگ‌های پاییزی و ذرات طلایی -->
+  <canvas id="autumn-canvas"></canvas>
+
+  <!-- پیام شناور کپی شدن -->
+  <div id="copy-toast" class="copy-toast">جواب‌ها با موفقیت کپی شد</div>
+
+  <!-- بدنه اصلی اپلیکیشن -->
+  <main class="app-shell">
+
+    <!-- ==================== صفحه ۱: خوش‌آمدگویی ==================== -->
+    <section id="screen-intro" class="screen active">
+      <div class="glass-card intro-card">
+        <div id="secret-admin-trigger" class="maple-badge" title="پاییز">
+          <!-- آیکون برگ افرا Outline با هاله نوری -->
+          <svg class="autumn-icon-lg" viewBox="0 0 24 24">
+            <path d="M12 2L14.5 7.5L20 6L17.5 11.5L21 14L15.5 16L16.5 20L12 18L7.5 20L8.5 16L3 14L6.5 11.5L4 6L9.5 7.5L12 2Z" />
+            <path d="M12 18V22" />
+          </svg>
+        </div>
+        <h1 class="intro-title">پرسشنامه</h1>
+        <p class="intro-subtitle">
+          به پرسشنامه‌ ی کوتاه زیر در کمال آرامش پاسخ دهید
+          <br>
+          هیچ جواب درست و غلطی نیست!
+        </p>
+        <div class="intro-note">
+          <svg class="autumn-icon" style="width:16px;height:16px" viewBox="0 0 24 24">
+            <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+          </svg>
+          <span>در هر سوال می‌تونی چند گزینه رو هم‌زمان انتخاب کنی</span>
+        </div>
+        <button id="btn-start" class="btn-primary">
+          <span>شروع کنیم</span>
+          <svg class="btn-icon" viewBox="0 0 24 24">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== صفحه ۲: کارت سوالات مرحله‌ای ==================== -->
+    <section id="screen-quiz" class="screen">
+      <!-- نوار پیشرفت پاییزی -->
+      <header class="quiz-header">
+        <div class="progress-meta">
+          <span id="step-counter" class="step-badge">۱ از ۱۰</span>
+          <span class="multi-hint">
+            <svg class="autumn-icon" style="width:14px;height:14px" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+            <span>چندانتخابی</span>
+          </span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill">
+            <span class="progress-leaf">
+              <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#fcd34d;stroke-width:2;fill:#ea580c;">
+                <path d="M12 2L14.5 7.5L20 6L17.5 11.5L21 14L15.5 16L16.5 20L12 18L7.5 20L8.5 16L3 14L6.5 11.5L4 6L9.5 7.5L12 2Z" />
+              </svg>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <!-- کارت سوال -->
+      <div class="glass-card question-card">
+        <div id="question-wrapper" class="question-content-wrapper">
+          <h2 id="question-text" class="question-title"></h2>
+          <div id="options-container" class="options-list"></div>
+        </div>
+
+        <div id="validation-toast" class="validation-toast">
+          لطفاً حداقل یک گزینه انتخاب کن تا بریم سوال بعدی
+        </div>
+
+        <!-- دکمه‌های ناوبری پایین کارت -->
+        <footer class="nav-footer">
+          <button id="btn-prev" class="btn-secondary">
+            <svg class="btn-icon" viewBox="0 0 24 24">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+            <span>قبلی</span>
+          </button>
+          <button id="btn-next" class="btn-primary">
+            <span id="btn-next-label">بعدی</span>
+            <svg class="btn-icon" viewBox="0 0 24 24">
+              <path d="M19 12H5M12 19l-7-7 7-7"/>
+            </svg>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== صفحه ۳: پایان و ارسال خودکار ==================== -->
+    <section id="screen-summary" class="screen">
+      <div class="glass-card summary-card">
+        <div class="summary-header">
+          <div class="summary-hearts">
+            <svg class="autumn-icon-lg" style="width:30px;height:30px" viewBox="0 0 24 24">
+              <path d="M12 2L14.5 7.5L20 6L17.5 11.5L21 14L15.5 16L16.5 20L12 18L7.5 20L8.5 16L3 14L6.5 11.5L4 6L9.5 7.5L12 2Z" />
+            </svg>
+            <svg class="autumn-icon-lg" style="width:34px;height:34px;stroke:#fb7185" viewBox="0 0 24 24">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <svg class="autumn-icon-lg" style="width:30px;height:30px" viewBox="0 0 24 24">
+              <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+            </svg>
+          </div>
+          <h2 class="summary-title">مرسی که وقت گذاشتی قشنگم!</h2>
+          <p class="summary-subtitle">
+            شناختنِ جزئیاتِ دنیای تو شیرین‌ترین حسِ این پاییزه.
+          </p>
+          <!-- نشانگر ارسال خودکار -->
+          <div id="auto-sync-status" class="auto-sync-badge">
+            <svg class="autumn-icon spin-icon" style="width:15px;height:15px" viewBox="0 0 24 24">
+              <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+            </svg>
+            <span>در حال ثبت و ارسال خودکار جواب‌ها...</span>
+          </div>
+        </div>
+
+        <!-- پیش‌نمایش مرتب تمام انتخاب‌ها -->
+        <div id="answers-review" class="answers-review"></div>
+
+        <!-- بدون نیاز به کپی یا ارسال دستی توسط او -->
+        <div class="share-actions">
+          <button id="btn-restart" class="btn-restart">مرور یا ویرایش دوباره پاسخ‌ها</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== مودال پنل ادمین مخفی ==================== -->
+  <div id="admin-modal" class="admin-modal-overlay">
+    <div class="glass-card admin-panel">
+      <div class="admin-header">
+        <div class="admin-title">
+          <svg class="autumn-icon" style="width:20px;height:20px" viewBox="0 0 24 24">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+          <span>پنل مدیریت و تاریخچه پاسخ‌ها</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="admin-refresh-btn" class="admin-close" title="بروزرسانی">↻</button>
+          <button id="admin-close-btn" class="admin-close" title="بستن">✕</button>
+        </div>
+      </div>
+
+      <div id="admin-content" class="admin-body"></div>
+
+      <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px;">
+        <button id="admin-clear-btn" class="btn-secondary" style="padding:11px;font-size:0.85rem;">
+          <span>پاک کردن تاریخچه</span>
+        </button>
+        <button id="admin-copy-btn" class="btn-primary" style="padding:11px;font-size:0.9rem;">
+          <span>کپی کردن کل تاریخچه</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * تنظیمات همگام‌سازی ابری (اختیاری - برای دیدن پاسخ‌های گوشی او از گوشی خودتان)
+     * اگر لینک Firebase Realtime Database را اینجا بگذارید (بدون اسلش آخر)،
+     * هر بار که او جواب بدهد (حتی ۱۰ بار)، با ساعت و تاریخ دقیق روی گوشی شما در پنل ادمین دیده می‌شود.
+     * مثال: "https://your-project-default-rtdb.firebaseio.com"
+     */
+    const CLOUD_SYNC_CONFIG = {
+      firebaseDbUrl: "https://ghazal-75adf-default-rtdb.firebaseio.com"
+    };
+
+    /**
+     * مجموعه آیکون‌های SVG Outline با استایل پاییزی
+     */
+    const ICONS = {
+      book: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+      film: `<svg class="autumn-icon" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/><line x1="7" y1="2" x2="7" y2="22"/><line x1="17" y1="2" x2="17" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>`,
+      nature: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>`,
+      home: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      craft: `<svg class="autumn-icon" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`,
+      music: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+      feather: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg>`,
+      mic: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>`,
+      headphones: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>`,
+      shuffle: `<svg class="autumn-icon" viewBox="0 0 24 24"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/></svg>`,
+      moon: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`,
+      flame: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+      droplet: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`,
+      palette: `<svg class="autumn-icon" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>`,
+      sparkles: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>`,
+      theater: `<svg class="autumn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+      rocket: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`,
+      smile: `<svg class="autumn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`,
+      zap: `<svg class="autumn-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+      heart: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+      search: `<svg class="autumn-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`,
+      compass: `<svg class="autumn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+      video: `<svg class="autumn-icon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+      clock: `<svg class="autumn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`,
+      coffee: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+      cup: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/></svg>`,
+      cake: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M12 7v4"/></svg>`,
+      sun: `<svg class="autumn-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/></svg>`,
+      lantern: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M9 2h6"/><path d="M12 2v3"/><rect x="6" y="5" width="12" height="14" rx="4"/><path d="M10 19h4"/></svg>`,
+      users: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+      message: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      sunset: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M17 18a5 5 0 0 0-10 0"/><line x1="12" y1="2" x2="12" y2="9"/><line x1="4.22" y1="10.22" x2="5.64" y2="11.64"/><line x1="1" y1="18" x2="3" y2="18"/><line x1="21" y1="18" x2="23" y2="18"/><line x1="18.36" y1="11.64" x2="19.78" y2="10.22"/><line x1="23" y1="22" x2="1" y2="22"/></svg>`,
+      shield: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      eye: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      snowflake: `<svg class="autumn-icon" viewBox="0 0 24 24"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/></svg>`,
+      lock: `<svg class="autumn-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`,
+      pen: `<svg class="autumn-icon" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>`
+    };
+
+    /**
+     * ==========================================================================
+     * ۱. داده‌های ۱۰ سوال با متن‌های کوتاه، صمیمی، جذاب و آیکون‌های Outline
+     * ==========================================================================
+     */
+    const QUESTIONS = [
+      {
+        id: 1,
+        question: "وقت آزادت رو چطوری می‌گذرونی؟",
+        options: [
+          { text: "کتاب‌خوانی، یادگیری یا دیدن مستندهای جالب", icon: "book" },
+          { text: "غرق شدن در فیلم، سریال و دنیای شبکه‌های اجتماعی", icon: "film" },
+          { text: "طبیعت‌گردی، ورزش یا کافه‌گردی با دوستان", icon: "nature" },
+          { text: "استراحت مطلق و لم دادن زیر پتوی گرم در خانه", icon: "home" },
+          { text: "ساختن و سر و کله زدن با ایده‌ها و پروژه‌های شخصی", icon: "craft" },
+          { text: "سایر (هر کاری که خودت دوست داری)", icon: "pen" }
+        ],
+        otherPlaceholder: "اینجا بنویس وقت آزادت چطوری می‌گذره..."
+      },
+      {
+        id: 2,
+        question: "کدوم سبک موسیقی بیشتر به دلت می‌شینه؟",
+        options: [
+          { text: "پاپ؛ ریتم‌های آشنا و دلنشین", icon: "music" },
+          { text: "سنتی؛ برای وقت‌هایی که روح جلا می‌خواد", icon: "feather" },
+          { text: "هیپ‌هاپ و رپ؛ پرانرژی و با جریان فکری بالا", icon: "mic" },
+          { text: "الکترونیک و بی‌کلام؛ برای تمرکز و آرامش عمیق", icon: "headphones" },
+          { text: "کاملاً متغیر؛ بسته به حال‌وهوای اون لحظه", icon: "shuffle" },
+          { text: "سایر (سبک خاص خودت)", icon: "pen" }
+        ],
+        otherPlaceholder: "سبک یا خواننده موردعلاقه‌ات رو بنویس..."
+      },
+      {
+        id: 3,
+        question: "دنیای رنگیِ موردعلاقه‌ات کدومه؟",
+        options: [
+          { text: "طیف‌های خنثی (مشکی، سفید و خاکستریِ شیک)", icon: "moon" },
+          { text: "طیف‌های گرم (قرمز، نارنجی و زردِ پرحرارت)", icon: "flame" },
+          { text: "طیف‌های سرد (آبی، سبز و بنفشِ آرامش‌بخش)", icon: "droplet" },
+          { text: "رنگ‌های پاستلی، ملایم و دلبر", icon: "palette" },
+          { text: "ترکیبی از همه؛ بستگی به حس و حالش داره", icon: "sparkles" },
+          { text: "سایر (رنگ انحصاری خودت)", icon: "pen" }
+        ],
+        otherPlaceholder: "رنگِ محبوبت رو برام بنویس..."
+      },
+      {
+        id: 4,
+        question: "ژانر فیلم یا سریال محبوبت چیه؟",
+        options: [
+          { text: "درام؛ پر از احساس و قصه‌های عمیق", icon: "theater" },
+          { text: "علمی-تخیلی؛ سفر به کهکشان‌ها و زمان", icon: "rocket" },
+          { text: "کمدی؛ برای خندیدن از ته دل", icon: "smile" },
+          { text: "اکشن؛ هیجان و تعقیب و گریز نفس‌گیر", icon: "zap" },
+          { text: "رمانتیک؛ عاشقانه‌های ناب و به‌یادماندنی", icon: "heart" },
+          { text: "جنایی و معمایی؛ کشف رازها قبل از همه", icon: "search" },
+          { text: "مستند و تاریخی؛ کشف واقعیت‌های جهان", icon: "compass" },
+          { text: "سایر (ژانر مخفی‌ات)", icon: "pen" }
+        ],
+        otherPlaceholder: "ژانر یا فیلم موردعلاقه‌ات رو بنویس..."
+      },
+      {
+        id: 5,
+        question: "اخیراً از چه نوع محتوایی بیشتر لذت بردی؟",
+        options: [
+          { text: "پادکست‌های داستانی یا گفتگوهای عمیق", icon: "mic" },
+          { text: "کتاب‌های غیرداستانی، روانشناسی و علمی", icon: "book" },
+          { text: "ویدیوهای یوتیوب و مطالب آموزشی جدید", icon: "video" },
+          { text: "رمان و ادبیات داستانی؛ غرق شدن در کلمات", icon: "feather" },
+          { text: "این روزها سرم شلوغ بوده و کمتر فرصت داشتم", icon: "clock" },
+          { text: "سایر (مورد خاص)", icon: "pen" }
+        ],
+        otherPlaceholder: "چی بوده که اخیراً برات جذاب بوده؟"
+      },
+      {
+        id: 6,
+        question: "نوشیدنی یا خوراکیِ دلخواهت چیه؟",
+        options: [
+          { text: "قهوه؛ اسپرسو، لاته یا یک فنجان دمیِ خوش‌عطر", icon: "coffee" },
+          { text: "چای و دمنوش‌های گرم و آرامش‌بخش", icon: "cup" },
+          { text: "نوشیدنی‌های خنک، اسموتی و شیک‌های خوشمزه", icon: "droplet" },
+          { text: "کیک، دسر و شیرینی‌جاتِ دلبر", icon: "cake" },
+          { text: "خوراکی‌های شور، پفک یا فست‌فود", icon: "flame" },
+          { text: "سایر (خوراکیِ جادوییِ خودت)", icon: "pen" }
+        ],
+        otherPlaceholder: "نوشیدنی یا خوراکیِ محبوبت چیه؟"
+      },
+      {
+        id: 7,
+        question: "برای یک قرارِ دونفره، چه فضایی رو بیشتر دوست داری؟",
+        options: [
+          { text: "کافه‌ای دنج، خلوت و آرام برای حرف زدن", icon: "coffee" },
+          { text: "جایی پرانرژی، سرزنده و پر از اتفاق‌های تازه", icon: "sun" },
+          { text: "محیطی سنتی، صمیمی و گرم با حال‌وهوای قدیمی", icon: "lantern" },
+          { text: "فضایی مدرن، مینیمال و شیک", icon: "sparkles" },
+          { text: "فرقی نمی‌کنه؛ مهم کیفیتِ با هم بودنه", icon: "heart" },
+          { text: "سایر (پاتوقِ خاص خودت)", icon: "pen" }
+        ],
+        otherPlaceholder: "فضای ایده‌آلت برای قرار چطوریه؟"
+      },
+      {
+        id: 8,
+        question: "چه اتفاق کوچیکی سریع حالت رو خوب می‌کنه؟",
+        options: [
+          { text: "خوردن یا نوشیدن چیزی که همون لحظه هوس کردی", icon: "coffee" },
+          { text: "پخش شدن یه آهنگ محبوب وسط پیاده‌روی یا مسیر", icon: "headphones" },
+          { text: "گرفتن یک پیامِ غیرمنتظره و شیرین از یک آدم خاص", icon: "message" },
+          { text: "تماشای یک غروب قشنگ یا هوای دلپذیر پاییزی", icon: "sunset" },
+          { text: "چند دقیقه سکوت و آرامشِ مطلق برای خودت", icon: "moon" },
+          { text: "سایر (رازِ لبخند تو)", icon: "pen" }
+        ],
+        otherPlaceholder: "چه چیز کوچیکی لبخند میاره رو لبت؟"
+      },
+      {
+        id: 9,
+        question: "دوست داری بقیه کدوم ویژگی‌ات رو زودتر بشناسن؟",
+        options: [
+          { text: "صداقت، صمیمیت و دلِ مهربونت", icon: "heart" },
+          { text: "شوخ‌طبعی و انرژی مثبتی که پخش می‌کنی", icon: "sun" },
+          { text: "دقت، منطق و توجهت به ریزترین جزئیات", icon: "eye" },
+          { text: "آرامش و خونسردی‌ات در لحظه‌های سخت", icon: "shield" },
+          { text: "کنجکاوی و اشتیاقت برای یادگیری چیزهای نو", icon: "compass" },
+          { text: "سایر (ویژگیِ خاص خودت)", icon: "pen" }
+        ],
+        otherPlaceholder: "ویژگی قشنگت رو اینجا بنویس..."
+      },
+      {
+        id: 10,
+        question: "آدم‌ها در نگاه اول چه برداشت اشتباهی ازت دارن؟",
+        options: [
+          { text: "فکر می‌کنن مغرور یا جدی هستی (برخلاف قلب مهربونت)", icon: "snowflake" },
+          { text: "فکر می‌کنن کم‌حرف، مرموز یا خجالتی هستی", icon: "lock" },
+          { text: "فکر می‌کنن زیادی منطقی یا سخت‌گیر هستی", icon: "eye" },
+          { text: "فکر می‌کنن همیشه پر از انرژی و هیجانی", icon: "zap" },
+          { text: "معمولاً همون‌طوری که هستی درکت می‌کنن", icon: "smile" },
+          { text: "سایر (برداشتِ عجیب دیگران)", icon: "pen" }
+        ],
+        otherPlaceholder: "بقیه اولش راجبت چی فکر می‌کنن؟"
+      }
+    ];
+
+    /**
+     * ==========================================================================
+     * ۲. مدیریت وضعیت (State Management)
+     * ==========================================================================
+     */
+    const state = {
+      currentIndex: 0,
+      celebrationMode: false,
+      hasAutoSent: false,
+      answers: QUESTIONS.map(() => ({
+        selectedIndices: new Set(),
+        customText: ""
+      }))
+    };
+
+    const toPersianDigits = (num) => {
+      const persian = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, (d) => persian[d]);
+    };
+
+    const screens = {
+      intro: document.getElementById('screen-intro'),
+      quiz: document.getElementById('screen-quiz'),
+      summary: document.getElementById('screen-summary')
+    };
+
+    const dom = {
+      btnStart: document.getElementById('btn-start'),
+      stepCounter: document.getElementById('step-counter'),
+      progressFill: document.getElementById('progress-fill'),
+      questionWrapper: document.getElementById('question-wrapper'),
+      questionText: document.getElementById('question-text'),
+      optionsContainer: document.getElementById('options-container'),
+      validationToast: document.getElementById('validation-toast'),
+      btnPrev: document.getElementById('btn-prev'),
+      btnNext: document.getElementById('btn-next'),
+      btnNextLabel: document.getElementById('btn-next-label'),
+      answersReview: document.getElementById('answers-review'),
+      autoSyncStatus: document.getElementById('auto-sync-status'),
+      btnRestart: document.getElementById('btn-restart'),
+      copyToast: document.getElementById('copy-toast'),
+      secretTrigger: document.getElementById('secret-admin-trigger'),
+      adminModal: document.getElementById('admin-modal'),
+      adminCloseBtn: document.getElementById('admin-close-btn'),
+      adminRefreshBtn: document.getElementById('admin-refresh-btn'),
+      adminContent: document.getElementById('admin-content'),
+      adminCopyBtn: document.getElementById('admin-copy-btn'),
+      adminClearBtn: document.getElementById('admin-clear-btn')
+    };
+
+    function switchScreen(targetName) {
+      Object.values(screens).forEach((el) => el.classList.remove('active'));
+      setTimeout(() => {
+        screens[targetName].classList.add('active');
+      }, 40);
+    }
+
+    /**
+     * ==========================================================================
+     * ۳. رندر کردن کارت سوال فعلی و منطق Multi-Select + گزینه «سایر»
+     * ==========================================================================
+     */
+    function renderQuestion(animate = true) {
+      const qData = QUESTIONS[state.currentIndex];
+      const userAnswer = state.answers[state.currentIndex];
+      const otherOptionIndex = qData.options.length - 1;
+
+      const currentNum = state.currentIndex + 1;
+      const totalNum = QUESTIONS.length;
+      dom.stepCounter.textContent = `${toPersianDigits(currentNum)} از ${toPersianDigits(totalNum)}`;
+      dom.progressFill.style.width = `${(currentNum / totalNum) * 100}%`;
+
+      dom.btnPrev.disabled = state.currentIndex === 0;
+      dom.btnNextLabel.textContent = state.currentIndex === totalNum - 1 ? "پایان و ثبت پاسخ‌ها" : "بعدی";
+      dom.validationToast.classList.remove('show');
+
+      const updateDOM = () => {
+        dom.questionText.textContent = `${toPersianDigits(currentNum)}. ${qData.question}`;
+        dom.optionsContainer.innerHTML = '';
+
+        qData.options.forEach((optObj, idx) => {
+          const isSelected = userAnswer.selectedIndices.has(idx);
+          const isOther = idx === otherOptionIndex;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `option-item ${isSelected ? 'selected' : ''}`;
+          btn.innerHTML = `
+            <span class="option-text">
+              ${ICONS[optObj.icon] || ICONS.sparkles}
+              <span>${optObj.text}</span>
+            </span>
+            <span class="option-check">✓</span>
+          `;
+
+          btn.addEventListener('click', () => {
+            dom.validationToast.classList.remove('show');
+
+            if (userAnswer.selectedIndices.has(idx)) {
+              userAnswer.selectedIndices.delete(idx);
+              btn.classList.remove('selected');
+              if (isOther) inputWrapper.classList.remove('open');
+            } else {
+              userAnswer.selectedIndices.add(idx);
+              btn.classList.add('selected');
+              if (isOther) {
+                inputWrapper.classList.add('open');
+                setTimeout(() => customInput.focus(), 180);
+              }
+            }
+          });
+
+          dom.optionsContainer.appendChild(btn);
+
+          if (isOther) {
+            var inputWrapper = document.createElement('div');
+            inputWrapper.className = `custom-input-wrapper ${isSelected ? 'open' : ''}`;
+
+            var customInput = document.createElement('input');
+            customInput.type = 'text';
+            customInput.className = 'custom-input';
+            customInput.placeholder = qData.otherPlaceholder;
+            customInput.value = userAnswer.customText;
+
+            customInput.addEventListener('input', (e) => {
+              userAnswer.customText = e.target.value;
+              dom.validationToast.classList.remove('show');
+            });
+
+            inputWrapper.appendChild(customInput);
+            dom.optionsContainer.appendChild(inputWrapper);
+          }
+        });
+
+        dom.optionsContainer.scrollTop = 0;
+      };
+
+      if (animate) {
+        dom.questionWrapper.classList.add('switching');
+        setTimeout(() => {
+          updateDOM();
+          dom.questionWrapper.classList.remove('switching');
+        }, 180);
+      } else {
+        updateDOM();
+      }
+    }
+
+    function validateCurrentStep() {
+      const qData = QUESTIONS[state.currentIndex];
+      const userAnswer = state.answers[state.currentIndex];
+      const otherIdx = qData.options.length - 1;
+
+      if (userAnswer.selectedIndices.size === 0) {
+        dom.validationToast.textContent = "لطفاً حداقل یک گزینه انتخاب کن تا بریم سوال بعدی";
+        dom.validationToast.classList.add('show');
+        return false;
+      }
+
+      if (userAnswer.selectedIndices.has(otherIdx) && userAnswer.selectedIndices.size === 1 && !userAnswer.customText.trim()) {
+        dom.validationToast.textContent = "توی کادر «سایر» برام بنویس نظرت چیه";
+        dom.validationToast.classList.add('show');
+        const inputEl = dom.optionsContainer.querySelector('.custom-input');
+        if (inputEl) inputEl.focus();
+        return false;
+      }
+
+      return true;
+    }
+
+    /**
+     * ==========================================================================
+     * ۴. ارسال خودکار جواب‌ها (بدون نیاز به زدن دکمه ارسال توسط کاربر)
+     * ==========================================================================
+     */
+    function getFormattedAnswersList() {
+      return QUESTIONS.map((qData, qIdx) => {
+        const ans = state.answers[qIdx];
+        const otherIdx = qData.options.length - 1;
+        const chosenTexts = [];
+
+        Array.from(ans.selectedIndices).sort((a, b) => a - b).forEach((optIdx) => {
+          if (optIdx === otherIdx) {
+            const custom = ans.customText.trim();
+            chosenTexts.push(custom ? `سایر: ${custom}` : "سایر");
+          } else {
+            chosenTexts.push(qData.options[optIdx].text);
+          }
+        });
+
+        return {
+          number: qIdx + 1,
+          question: qData.question,
+          answers: chosenTexts
+        };
+      });
+    }
+
+    function buildShareableText() {
+      const items = getFormattedAnswersList();
+      let text = "جواب‌های پرسشنامه‌ی پاییزی:\n";
+      text += "────────────────────\n\n";
+
+      items.forEach((item) => {
+        text += `${toPersianDigits(item.number)}. ${item.question}\n`;
+        item.answers.forEach((a) => {
+          text += `   - ${a}\n`;
+        });
+        text += "\n";
+      });
+
+      text += "────────────────────\n";
+      text += `زمان ثبت: ${new Date().toLocaleString('fa-IR')}`;
+      return text;
+    }
+
+    /**
+     * ذخیره خودکار و نامحدود هر بار پاسخ‌دهی با روز، تاریخ و ساعت دقیق
+     */
+    async function saveAttemptToHistory() {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('fa-IR', {
+        weekday: 'long',
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      const timeStr = now.toLocaleTimeString('fa-IR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      const exactTimestamp = `${dateStr} — ساعت ${timeStr}`;
+
+      let history = [];
+      try {
+        const raw = localStorage.getItem('autumn_quiz_history');
+        if (raw) history = JSON.parse(raw);
+        if (!Array.isArray(history)) history = [];
+      } catch (e) {
+        history = [];
+      }
+
+      const attemptNumber = history.length + 1;
+      const items = getFormattedAnswersList();
+      const fullText = `پاسخ شماره ${toPersianDigits(attemptNumber)}\nزمان دقیق: ${exactTimestamp}\n` + buildShareableText();
+
+      const newEntry = {
+        id: Date.now(),
+        attempt: attemptNumber,
+        timestamp: exactTimestamp,
+        text: fullText,
+        items: items
+      };
+
+      // ۱. ذخیره فوری در حافظه دستگاه
+      history.unshift(newEntry);
+      try {
+        localStorage.setItem('autumn_quiz_history', JSON.stringify(history));
+      } catch (e) {}
+
+      // ۲. همگام‌سازی بی‌صدا با دیتابیس ابری (در صورت تنظیم بودن لینک Firebase)
+      const dbUrl = CLOUD_SYNC_CONFIG.firebaseDbUrl.trim().replace(/\/+$/, '');
+      if (dbUrl) {
+        try {
+          await fetch(`${dbUrl}/attempts.json`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(newEntry)
+          });
+        } catch (e) {
+          // در صورت نبود اینترنت، نسخه محلی همچنان ذخیره شده است
+        }
+      }
+
+      // به‌روزرسانی وضعیت نمایشی در کارت پایان
+      dom.autoSyncStatus.classList.add('sent');
+      dom.autoSyncStatus.innerHTML = `
+        <svg class="autumn-icon" style="width:16px;height:16px;stroke:#4ade80" viewBox="0 0 24 24">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        <span>پاسخ‌های قشنگت با موفقیت ثبت شد</span>
+      `;
+    }
+
+    let copyToastTimer = null;
+    function showCopyToast() {
+      dom.copyToast.classList.add('visible');
+      clearTimeout(copyToastTimer);
+      copyToastTimer = setTimeout(() => {
+        dom.copyToast.classList.remove('visible');
+      }, 2400);
+    }
+
+    function renderSummary() {
+      const items = getFormattedAnswersList();
+      dom.answersReview.innerHTML = items.map((item) => `
+        <div class="review-item">
+          <div class="review-q">${toPersianDigits(item.number)}. ${item.question}</div>
+          <div class="review-a">${item.answers.map((a) => `• ${a}`).join('<br>')}</div>
+        </div>
+      `).join('');
+
+      dom.autoSyncStatus.classList.remove('sent');
+      dom.autoSyncStatus.innerHTML = `
+        <svg class="autumn-icon spin-icon" style="width:15px;height:15px" viewBox="0 0 24 24">
+          <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+        </svg>
+        <span>در حال ثبت خودکار جواب‌ها...</span>
+      `;
+
+      state.celebrationMode = true;
+      switchScreen('summary');
+      saveAttemptToHistory();
+    }
+
+    dom.btnStart.addEventListener('click', () => {
+      state.celebrationMode = false;
+      state.currentIndex = 0;
+      renderQuestion(false);
+      switchScreen('quiz');
+    });
+
+    dom.btnPrev.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion(true);
+      }
+    });
+
+    dom.btnNext.addEventListener('click', () => {
+      if (!validateCurrentStep()) return;
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion(true);
+      } else {
+        renderSummary();
+      }
+    });
+
+    dom.btnRestart.addEventListener('click', () => {
+      state.celebrationMode = false;
+      state.currentIndex = 0;
+      renderQuestion(false);
+      switchScreen('quiz');
+    });
+
+    /**
+     * ==========================================================================
+     * پنل ادمین مخفی (دسترسی با ۵ ضربه روی آیکون برگ یا ?admin=1 در آدرس)
+     * ==========================================================================
+     */
+    let cachedAdminHistory = [];
+    let clearConfirmArmed = false;
+    let clearConfirmTimer = null;
+    let secretTapCount = 0;
+    let secretTapTimer = null;
+
+    dom.secretTrigger.addEventListener('click', () => {
+      secretTapCount++;
+      clearTimeout(secretTapTimer);
+      secretTapTimer = setTimeout(() => { secretTapCount = 0; }, 2000);
+      if (secretTapCount >= 5) {
+        secretTapCount = 0;
+        openAdminPanel();
+      }
+    });
+
+    function openAdminPanel() {
+      dom.adminModal.classList.add('open');
+      resetClearConfirm();
+      renderAdminResponses();
+    }
+
+    function resetClearConfirm() {
+      clearConfirmArmed = false;
+      clearTimeout(clearConfirmTimer);
+      dom.adminClearBtn.innerHTML = '<span>پاک کردن تاریخچه</span>';
+    }
+
+    async function fetchAllHistory() {
+      const dbUrl = CLOUD_SYNC_CONFIG.firebaseDbUrl.trim().replace(/\/+$/, '');
+      if (dbUrl) {
+        try {
+          const res = await fetch(`${dbUrl}/attempts.json`);
+          if (res.ok) {
+            const data = await res.json();
+            if (!data) return { source: 'cloud', list: [] };
+            const list = Object.values(data).sort((a, b) => (b.id || 0) - (a.id || 0));
+            return { source: 'cloud', list };
+          }
+        } catch (e) {}
+      }
+
+      let localList = [];
+      try {
+        const raw = localStorage.getItem('autumn_quiz_history');
+        if (raw) localList = JSON.parse(raw);
+        if (!Array.isArray(localList)) localList = [];
+      } catch (e) {
+        localList = [];
+      }
+      return { source: 'local', list: localList };
+    }
+
+    async function renderAdminResponses() {
+      dom.adminContent.innerHTML = `
+        <div class="admin-guide-box" style="text-align:center;">
+          در حال بارگذاری تاریخچه پاسخ‌ها...
+        </div>
+      `;
+
+      const { source, list } = await fetchAllHistory();
+      cachedAdminHistory = list;
+
+      const sourceBadge = source === 'cloud'
+        ? '<span style="color:#4ade80;font-size:0.74rem;">● متصل به حافظه ابری (مشترک بین گوشی‌ها)</span>'
+        : '<span style="color:#fbbf24;font-size:0.74rem;">● حافظه همین دستگاه</span>';
+
+      if (!list || list.length === 0) {
+        dom.adminContent.innerHTML = `
+          <div style="text-align:center;margin-bottom:6px;">${sourceBadge}</div>
+          <div class="admin-guide-box" style="text-align:center;">
+            هنوز هیچ پاسخی ثبت نشده است.<br>
+            هر بار که به سوالات پاسخ داده شود، با روز، تاریخ و ساعت دقیق به صورت خودکار اینجا ثبت می‌شود.
+          </div>
+        `;
+        return;
+      }
+
+      const totalCount = list.length;
+      dom.adminContent.innerHTML = `
+        <div style="font-size:0.82rem;color:#fcd34d;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <span>تعداد کل دفعات پاسخ‌دهی: <b>${toPersianDigits(totalCount)} بار</b></span>
+          ${sourceBadge}
+        </div>
+        ${list.map((entry, idx) => {
+          const displayNum = totalCount - idx;
+          return `
+            <div class="admin-guide-box" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px;border-bottom:1px solid rgba(251,191,36,0.25);padding-bottom:6px;margin-bottom:8px;">
+                <span style="font-weight:800;color:#fcd34d;">دفعه ${toPersianDigits(displayNum)}</span>
+                <span style="font-size:0.75rem;color:#fef3c7;">${entry.timestamp}</span>
+              </div>
+              ${(entry.items || []).map(item => `
+                <div class="review-item" style="padding-bottom:6px;margin-bottom:6px;">
+                  <div class="review-q" style="font-size:0.8rem;">${toPersianDigits(item.number)}. ${item.question}</div>
+                  <div class="review-a" style="font-size:0.78rem;">${(item.answers || []).map(a => `• ${a}`).join('<br>')}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }).join('')}
+      `;
+    }
+
+    dom.adminCloseBtn.addEventListener('click', () => {
+      resetClearConfirm();
+      dom.adminModal.classList.remove('open');
+    });
+
+    dom.adminRefreshBtn.addEventListener('click', () => {
+      renderAdminResponses();
+    });
+
+    dom.adminClearBtn.addEventListener('click', async () => {
+      if (!clearConfirmArmed) {
+        clearConfirmArmed = true;
+        dom.adminClearBtn.innerHTML = '<span style="color:#fca5a5;">دوباره بزن برای پاک شدن</span>';
+        clearConfirmTimer = setTimeout(resetClearConfirm, 3500);
+        return;
+      }
+
+      resetClearConfirm();
+      localStorage.removeItem('autumn_quiz_history');
+
+      const dbUrl = CLOUD_SYNC_CONFIG.firebaseDbUrl.trim().replace(/\/+$/, '');
+      if (dbUrl) {
+        try {
+          await fetch(`${dbUrl}/attempts.json`, { method: 'DELETE' });
+        } catch (e) {}
+      }
+
+      renderAdminResponses();
+    });
+
+    dom.adminCopyBtn.addEventListener('click', () => {
+      if (cachedAdminHistory && cachedAdminHistory.length > 0) {
+        const allReports = cachedAdminHistory.map(h => h.text).join('\n\n====================\n\n');
+        const textarea = document.createElement('textarea');
+        textarea.value = allReports;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        dom.copyToast.textContent = "تمام تاریخچه پاسخ‌ها کپی شد";
+        showCopyToast();
+      }
+    });
+
+    // باز کردن خودکار پنل ادمین اگر ?admin=1 در URL باشد
+    if (new URLSearchParams(window.location.search).get('admin') === '1') {
+      setTimeout(openAdminPanel, 300);
+    }
+
+    /**
+     * ==========================================================================
+     * ۵. موتور انیمیشن HTML5 Canvas (برگ‌های پاییزی واقعی، ذرات طلایی و قلب‌های جشن)
+     * ==========================================================================
+     */
+    (function initAutumnCanvas() {
+      const canvas = document.getElementById('autumn-canvas');
+      const ctx = canvas.getContext('2d');
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      // پالت رنگی برگ‌های پاییزی
+      const leafColors = [
+        '#ea580c', // نارنجی سوخته
+        '#d97706', // کهربایی
+        '#b91c1c', // زرشکی پاییزی
+        '#f59e0b', // طلایی گرم
+        '#9a3412', // قهوه‌ای بلوطی
+        '#fbbf24'  // طلایی روشن
+      ];
+
+      // رسم برگ افرا روی Canvas
+      function drawMapleLeaf(ctx, size) {
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.lineTo(size * 0.28, -size * 0.45);
+        ctx.lineTo(size * 0.85, -size * 0.65);
+        ctx.lineTo(size * 0.55, -size * 0.1);
+        ctx.lineTo(size * 0.95, size * 0.15);
+        ctx.lineTo(size * 0.35, size * 0.35);
+        ctx.lineTo(size * 0.45, size * 0.8);
+        ctx.lineTo(0, size * 0.55);
+        ctx.lineTo(-size * 0.45, size * 0.8);
+        ctx.lineTo(-size * 0.35, size * 0.35);
+        ctx.lineTo(-size * 0.95, size * 0.15);
+        ctx.lineTo(-size * 0.55, -size * 0.1);
+        ctx.lineTo(-size * 0.85, -size * 0.65);
+        ctx.lineTo(-size * 0.28, -size * 0.45);
+        ctx.closePath();
+        ctx.fill();
+
+        // ساقه برگ
+        ctx.beginPath();
+        ctx.moveTo(0, size * 0.55);
+        ctx.lineTo(0, size * 1.15);
+        ctx.lineWidth = Math.max(1, size * 0.08);
+        ctx.strokeStyle = ctx.fillStyle;
+        ctx.stroke();
+      }
+
+      // رسم برگ بلوط/بیضی پاییزی
+      function drawOakLeaf(ctx, size) {
+        ctx.beginPath();
+        ctx.moveTo(0, -size);
+        ctx.bezierCurveTo(size * 0.75, -size * 0.5, size * 0.75, size * 0.4, 0, size * 0.85);
+        ctx.bezierCurveTo(-size * 0.75, size * 0.4, -size * 0.75, -size * 0.5, 0, -size);
+        ctx.closePath();
+        ctx.fill();
+
+        // رگبرگ مرکزی
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.75);
+        ctx.lineTo(0, size * 1.1);
+        ctx.strokeStyle = 'rgba(255, 243, 199, 0.25)';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // رسم قلب کوچک برای صفحه پایان
+      function drawHeart(ctx, size) {
+        ctx.beginPath();
+        const topCurveHeight = size * 0.3;
+        ctx.moveTo(0, topCurveHeight);
+        ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+        ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.3, 0, size);
+        ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.3, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+        ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // کلاس برگ‌ها
+      class LeafParticle {
+        constructor(initial = false) {
+          this.reset(initial);
+        }
+
+        reset(initial = false) {
+          this.depth = Math.random(); // عمق میدان (0 دور تا 1 نزدیک)
+          this.size = 7 + this.depth * 11;
+          this.x = Math.random() * width;
+          this.y = initial ? Math.random() * height : -30;
+          this.speedY = 0.55 + this.depth * 1.15;
+          this.swayAmplitude = 0.6 + this.depth * 1.2;
+          this.swaySpeed = 0.012 + Math.random() * 0.015;
+          this.phase = Math.random() * Math.PI * 2;
+          this.rotation = Math.random() * Math.PI * 2;
+          this.rotationSpeed = (Math.random() - 0.5) * 0.03;
+          this.flipPhase = Math.random() * Math.PI * 2;
+          this.flipSpeed = 0.02 + Math.random() * 0.02;
+          this.color = leafColors[Math.floor(Math.random() * leafColors.length)];
+          this.type = Math.random() > 0.45 ? 'maple' : 'oak';
+          this.alpha = 0.35 + this.depth * 0.5;
+        }
+
+        update() {
+          const speedBoost = state.celebrationMode ? 1.35 : 1;
+          this.y += this.speedY * speedBoost;
+          this.phase += this.swaySpeed;
+          this.x += Math.sin(this.phase) * this.swayAmplitude;
+          this.rotation += this.rotationSpeed;
+          this.flipPhase += this.flipSpeed;
+
+          if (this.y > height + 35) {
+            this.reset(false);
+          }
+        }
+
+        draw() {
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.rotate(this.rotation);
+          // شبیه‌سازی چرخش سه‌بعدی در باد
+          const scaleX = Math.max(0.25, Math.abs(Math.cos(this.flipPhase)));
+          ctx.scale(scaleX, 1);
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = this.color;
+
+          if (this.type === 'maple') {
+            drawMapleLeaf(ctx, this.size);
+          } else {
+            drawOakLeaf(ctx, this.size);
+          }
+          ctx.restore();
+        }
+      }
+
+      // کلاس ذرات ریز درخشان طلایی (Fireflies / Golden Dust)
+      class GoldenDust {
+        constructor() {
+          this.reset(true);
+        }
+
+        reset(initial = false) {
+          this.x = Math.random() * width;
+          this.y = initial ? Math.random() * height : height + 10;
+          this.radius = 1 + Math.random() * 2.2;
+          this.speedY = -(0.15 + Math.random() * 0.35);
+          this.speedX = (Math.random() - 0.5) * 0.3;
+          this.twinklePhase = Math.random() * Math.PI * 2;
+          this.twinkleSpeed = 0.03 + Math.random() * 0.03;
+        }
+
+        update() {
+          this.x += this.speedX;
+          this.y += this.speedY;
+          this.twinklePhase += this.twinkleSpeed;
+
+          if (this.y < -10 || this.x < -10 || this.x > width + 10) {
+            this.reset(false);
+          }
+        }
+
+        draw() {
+          const alpha = 0.2 + ((Math.sin(this.twinklePhase) + 1) / 2) * 0.65;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 224, 71, ${alpha})`;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = '#f59e0b';
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // کلاس قلب‌های عاشقانه در صفحه پایان
+      class CelebrationHeart {
+        constructor() {
+          this.reset(true);
+        }
+
+        reset(initial = false) {
+          this.x = Math.random() * width;
+          this.y = initial ? Math.random() * height : -20;
+          this.size = 7 + Math.random() * 7;
+          this.speedY = 0.8 + Math.random() * 1.1;
+          this.phase = Math.random() * Math.PI * 2;
+          this.color = Math.random() > 0.5 ? '#fbbf24' : '#fb7185';
+          this.alpha = 0.4 + Math.random() * 0.45;
+        }
+
+        update() {
+          if (!state.celebrationMode) return;
+          this.y += this.speedY;
+          this.phase += 0.025;
+          this.x += Math.sin(this.phase) * 0.9;
+          if (this.y > height + 25) this.reset(false);
+        }
+
+        draw() {
+          if (!state.celebrationMode) return;
+          ctx.save();
+          ctx.translate(this.x, this.y);
+          ctx.globalAlpha = this.alpha;
+          ctx.fillStyle = this.color;
+          drawHeart(ctx, this.size);
+          ctx.restore();
+        }
+      }
+
+      // تعداد بهینه ذرات برای اجرای کاملاً روان 60fps روی موبایل
+      const leafCount = width < 450 ? 22 : 30;
+      const dustCount = 26;
+      const heartCount = 16;
+
+      const leaves = Array.from({ length: leafCount }, () => new LeafParticle(true));
+      const dusts = Array.from({ length: dustCount }, () => new GoldenDust());
+      const hearts = Array.from({ length: heartCount }, () => new CelebrationHeart());
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        dusts.forEach((d) => {
+          d.update();
+          d.draw();
+        });
+
+        leaves.forEach((leaf) => {
+          leaf.update();
+          leaf.draw();
+        });
+
+        if (state.celebrationMode) {
+          hearts.forEach((h) => {
+            h.update();
+            h.draw();
+          });
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+  </script>
+</body>
+</html>
